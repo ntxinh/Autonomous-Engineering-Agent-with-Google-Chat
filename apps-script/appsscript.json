@@ -1,0 +1,13 @@
+{
+  "timeZone": "Asia/Ho_Chi_Minh",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/chat.bot",
+    "https://www.googleapis.com/auth/script.external_request"
+  ],
+  "chat": {
+    "addToSpaceFallbackMessage": "Hi! Use /start ABC-123 to launch a job.",
+    "defaultCollapseWidgets": false
+  }
+}

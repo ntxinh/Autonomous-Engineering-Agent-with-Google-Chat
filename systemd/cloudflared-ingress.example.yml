@@ -1,0 +1,19 @@
+# Add this ingress rule to your existing ~/.cloudflared/config.yml,
+# or to /etc/cloudflared/config.yml if running as service.
+#
+# Replace <tunnel-uuid> with your tunnel ID (cloudflared tunnel list).
+# Replace agent.your-domain.com with your subdomain.
+
+tunnel: <tunnel-uuid>
+credentials-file: /etc/cloudflared/<tunnel-uuid>.json
+
+ingress:
+  - hostname: agent.your-domain.com
+    service: http://127.0.0.1:8088
+  # ... your other rules ...
+  - service: http_status:404
+
+# Then route DNS:
+#   cloudflared tunnel route dns <tunnel-uuid> agent.your-domain.com
+# And restart:
+#   sudo systemctl restart cloudflared

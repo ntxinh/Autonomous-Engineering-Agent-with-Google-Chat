@@ -1,0 +1,28 @@
+[Unit]
+Description=Autonomous Engineering Agent server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agent
+Group=agent
+WorkingDirectory=/srv/agent/server
+EnvironmentFile=/etc/agent/agent.env
+# mise activate so the right dotnet/node versions are on PATH for spawned jobs.
+# Adjust path if you installed mise system-wide elsewhere.
+ExecStart=/bin/bash -lc 'eval "$(mise activate bash)" && exec /srv/agent/server/.venv/bin/uvicorn agent.app:app --host 127.0.0.1 --port 8088'
+Restart=on-failure
+RestartSec=3
+# Allow long-running git/dotnet/ng builds
+TimeoutStopSec=60
+
+# Hardening (loosen if it breaks something)
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/srv/agent /tmp
+PrivateTmp=false
+
+[Install]
+WantedBy=multi-user.target
